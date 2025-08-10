@@ -13,6 +13,7 @@ import { WalletModule } from './wallet/wallet.module';
 import { EmbeddingsModule } from './embeddings/embeddings.module';
 import { PaymentsModule } from './payments/payments.module';
 import { UploadsModule } from './uploads/uploads.module';
+import { HealthModule } from './health/health.module';
 
 @Module({
   imports: [
@@ -36,6 +37,7 @@ import { UploadsModule } from './uploads/uploads.module';
     EmbeddingsModule,
     PaymentsModule,
     UploadsModule,
+    HealthModule,
   ],
 })
 export class AppModule {}
