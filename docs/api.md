@@ -54,6 +54,20 @@ Authorization: Bearer <firebase_token>
 - `GET /subscription/status` - Get subscription status
 - `POST /subscription/create` - Create subscription
 
+### Payments
+- `POST /payments/create-payment-intent` - Create payment intent for credit purchase
+- `POST /payments/confirm-payment` - Confirm payment and add credits
+- `POST /payments/create-subscription` - Create premium subscription
+- `POST /payments/cancel-subscription` - Cancel premium subscription
+- `POST /payments/webhook` - Stripe webhook endpoint
+
+### File Uploads
+- `POST /uploads/presigned-url` - Generate presigned URL for file upload
+- `POST /uploads/avatar` - Upload user avatar
+- `POST /uploads/document` - Upload document file
+- `POST /uploads/download-url` - Generate presigned URL for file download
+- `DELETE /uploads/:fileKey` - Delete uploaded file
+
 ## Response Format
 
 All API responses follow this format:

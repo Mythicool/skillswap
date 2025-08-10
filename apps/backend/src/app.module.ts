@@ -11,6 +11,8 @@ import { ReviewsModule } from './reviews/reviews.module';
 import { SubscriptionModule } from './subscription/subscription.module';
 import { WalletModule } from './wallet/wallet.module';
 import { EmbeddingsModule } from './embeddings/embeddings.module';
+import { PaymentsModule } from './payments/payments.module';
+import { UploadsModule } from './uploads/uploads.module';
 
 @Module({
   imports: [
@@ -32,6 +34,8 @@ import { EmbeddingsModule } from './embeddings/embeddings.module';
     SubscriptionModule,
     WalletModule,
     EmbeddingsModule,
+    PaymentsModule,
+    UploadsModule,
   ],
 })
 export class AppModule {}

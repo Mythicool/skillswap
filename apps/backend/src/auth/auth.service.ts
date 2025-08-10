@@ -9,9 +9,13 @@ export class AuthService {
     private jwtService: JwtService,
   ) {}
 
-  async validateFirebaseUser(firebaseUid: string, email: string, name: string) {
+  async validateFirebaseUser(firebaseUid: string, email: string, name: string, avatar?: string) {
     let user = await this.prisma.user.findUnique({
       where: { firebaseUid },
+      include: {
+        skills: true,
+        subscription: true,
+      },
     });
 
     if (!user) {
@@ -21,6 +25,21 @@ export class AuthService {
           firebaseUid,
           email,
           name,
+          avatar,
+        },
+        include: {
+          skills: true,
+          subscription: true,
+        },
+      });
+    } else if (avatar && user.avatar !== avatar) {
+      // Update avatar if it has changed
+      user = await this.prisma.user.update({
+        where: { id: user.id },
+        data: { avatar },
+        include: {
+          skills: true,
+          subscription: true,
         },
       });
     }
