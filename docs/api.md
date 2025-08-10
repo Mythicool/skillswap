@@ -21,12 +21,15 @@ Authorization: Bearer <firebase_token>
 - `GET /users/profile` - Get current user profile
 - `PUT /users/profile` - Update user profile
 - `GET /users/:id` - Get user by ID
-- `POST /users/avatar` - Upload user avatar
+- `POST /users/skills` - Add user skill
+- `PUT /users/skills/:skillId` - Update user skill
+- `DELETE /users/skills/:skillId` - Delete user skill
 
 ### Skills & Offers
 - `GET /offers` - List skill offers (with filters)
-- `POST /offers` - Create new skill offer
+- `GET /offers/my-offers` - Get current user offers
 - `GET /offers/:id` - Get offer details
+- `POST /offers` - Create new skill offer
 - `PUT /offers/:id` - Update offer
 - `DELETE /offers/:id` - Delete offer
 
@@ -36,20 +39,20 @@ Authorization: Bearer <firebase_token>
 
 ### Transactions & Credits
 - `GET /wallet` - Get user wallet balance
+- `GET /wallet/history` - Get credit transaction history
 - `POST /wallet/buy-credits` - Purchase credits
-- `POST /transactions` - Create new transaction
 - `GET /transactions` - List user transactions
-- `PUT /transactions/:id/complete` - Complete transaction
+- `GET /transactions/:id` - Get transaction details
+- `POST /transactions` - Create new transaction
+- `PUT /transactions/:id/status` - Update transaction status
 
 ### Reviews
 - `POST /reviews` - Create review
 - `GET /reviews/user/:id` - Get user reviews
-- `PUT /reviews/:id` - Update review
 
 ### Premium Features
-- `POST /subscription/create` - Create subscription
-- `POST /subscription/cancel` - Cancel subscription
 - `GET /subscription/status` - Get subscription status
+- `POST /subscription/create` - Create subscription
 
 ## Response Format
 

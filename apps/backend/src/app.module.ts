@@ -9,6 +9,7 @@ import { MatchmakerModule } from './matchmaker/matchmaker.module';
 import { TransactionsModule } from './transactions/transactions.module';
 import { ReviewsModule } from './reviews/reviews.module';
 import { SubscriptionModule } from './subscription/subscription.module';
+import { WalletModule } from './wallet/wallet.module';
 
 @Module({
   imports: [
@@ -28,6 +29,7 @@ import { SubscriptionModule } from './subscription/subscription.module';
     TransactionsModule,
     ReviewsModule,
     SubscriptionModule,
+    WalletModule,
   ],
 })
 export class AppModule {}
