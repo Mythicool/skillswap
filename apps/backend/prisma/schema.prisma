@@ -68,6 +68,7 @@ model Offer {
 
   creator      User          @relation("OfferCreator", fields: [creatorId], references: [id], onDelete: Cascade)
   transactions Transaction[]
+  embedding    OfferEmbedding?
 
   @@map("offers")
 }
@@ -137,6 +138,28 @@ model Subscription {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("subscriptions")
+}
+
+model SkillEmbedding {
+  id        String   @id @default(cuid())
+  skillName String   @unique
+  embedding Json     // Store embedding as JSON array
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("skill_embeddings")
+}
+
+model OfferEmbedding {
+  id        String   @id @default(cuid())
+  offerId   String   @unique
+  embedding Json     // Store embedding as JSON array
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  offer Offer @relation(fields: [offerId], references: [id], onDelete: Cascade)
+
+  @@map("offer_embeddings")
 }
 
 // Enums
