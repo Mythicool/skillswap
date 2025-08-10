@@ -2,6 +2,7 @@ import { Controller, Get, Post, Body, UseGuards, Request } from '@nestjs/common'
 import { AuthGuard } from '@nestjs/passport';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import { TransactionsService } from './transactions.service';
+import { CreateTransactionDto } from './dto/create-transaction.dto';
 
 @ApiTags('Transactions')
 @Controller('transactions')
@@ -18,7 +19,7 @@ export class TransactionsController {
 
   @Post()
   @ApiOperation({ summary: 'Create new transaction' })
-  async create(@Request() req, @Body() createTransactionDto: any) {
+  async create(@Request() req, @Body() createTransactionDto: CreateTransactionDto) {
     return this.transactionsService.create(req.user.id, createTransactionDto);
   }
 }
