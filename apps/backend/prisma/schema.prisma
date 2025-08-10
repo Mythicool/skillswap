@@ -1,0 +1,183 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String   @id @default(cuid())
+  firebaseUid String   @unique
+  email       String   @unique
+  name        String
+  bio         String?
+  avatar      String?
+  location    String?
+  rating      Float    @default(0)
+  totalRatings Int     @default(0)
+  credits     Int      @default(10) // Starting credits
+  isPremium   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  skills            UserSkill[]
+  offersCreated     Offer[]           @relation("OfferCreator")
+  transactionsSent  Transaction[]     @relation("TransactionSender")
+  transactionsReceived Transaction[]  @relation("TransactionReceiver")
+  reviewsGiven      Review[]          @relation("ReviewGiver")
+  reviewsReceived   Review[]          @relation("ReviewReceiver")
+  creditTransactions CreditTransaction[]
+  subscription      Subscription?
+
+  @@map("users")
+}
+
+model UserSkill {
+  id          String @id @default(cuid())
+  userId      String
+  name        String
+  level       SkillLevel
+  description String?
+  verified    Boolean @default(false)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, name])
+  @@map("user_skills")
+}
+
+model Offer {
+  id          String      @id @default(cuid())
+  creatorId   String
+  title       String
+  description String
+  skillOffered String
+  skillWanted String?     // null for credit-only offers
+  credits     Int         @default(0) // Credits offered/wanted
+  location    String?
+  isRemote    Boolean     @default(false)
+  status      OfferStatus @default(ACTIVE)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  creator      User          @relation("OfferCreator", fields: [creatorId], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+
+  @@map("offers")
+}
+
+model Transaction {
+  id          String            @id @default(cuid())
+  senderId    String
+  receiverId  String
+  offerId     String
+  status      TransactionStatus @default(PENDING)
+  creditsAmount Int             @default(0)
+  escrowReleased Boolean        @default(false)
+  completedAt DateTime?
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  sender   User  @relation("TransactionSender", fields: [senderId], references: [id])
+  receiver User  @relation("TransactionReceiver", fields: [receiverId], references: [id])
+  offer    Offer @relation(fields: [offerId], references: [id])
+  review   Review?
+
+  @@map("transactions")
+}
+
+model Review {
+  id            String @id @default(cuid())
+  transactionId String @unique
+  giverId       String
+  receiverId    String
+  rating        Int    // 1-5 stars
+  comment       String?
+  createdAt     DateTime @default(now())
+
+  transaction Transaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  giver       User        @relation("ReviewGiver", fields: [giverId], references: [id])
+  receiver    User        @relation("ReviewReceiver", fields: [receiverId], references: [id])
+
+  @@map("reviews")
+}
+
+model CreditTransaction {
+  id        String              @id @default(cuid())
+  userId    String
+  type      CreditTransactionType
+  amount    Int
+  description String?
+  stripePaymentIntentId String? // For purchases
+  createdAt DateTime            @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("credit_transactions")
+}
+
+model Subscription {
+  id                String             @id @default(cuid())
+  userId            String             @unique
+  stripeCustomerId  String             @unique
+  stripeSubscriptionId String?         @unique
+  status            SubscriptionStatus @default(INACTIVE)
+  plan              SubscriptionPlan   @default(BASIC)
+  currentPeriodStart DateTime?
+  currentPeriodEnd   DateTime?
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("subscriptions")
+}
+
+// Enums
+enum SkillLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+  EXPERT
+}
+
+enum OfferStatus {
+  ACTIVE
+  PAUSED
+  COMPLETED
+  CANCELLED
+}
+
+enum TransactionStatus {
+  PENDING
+  ACCEPTED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  DISPUTED
+}
+
+enum CreditTransactionType {
+  EARNED
+  SPENT
+  PURCHASED
+  REFUNDED
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  INACTIVE
+  CANCELLED
+  PAST_DUE
+}
+
+enum SubscriptionPlan {
+  BASIC
+  PREMIUM
+}
